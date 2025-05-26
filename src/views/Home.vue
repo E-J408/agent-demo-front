@@ -1,0 +1,122 @@
+<template>
+  <div class="home-container">
+    <el-row :gutter="20" class="feature-list">
+      <el-col :span="12">
+        <el-card class="feature-card" @click="$router.push('/chatbot')">
+          <template #header>
+            <div class="card-header">
+              <el-icon class="feature-icon"><ChatDotRound /></el-icon>
+              <span>聊天机器人</span>
+            </div>
+          </template>
+          <div class="card-content">
+            <p>与智能AI助手进行自然对话，获取即时帮助和解答</p>
+            <el-button type="primary" class="enter-button">开始对话</el-button>
+          </div>
+        </el-card>
+      </el-col>
+      
+      <el-col :span="12">
+        <el-card class="feature-card" @click="$router.push('/chatpdf')">
+          <template #header>
+            <div class="card-header">
+              <el-icon class="feature-icon"><Document /></el-icon>
+              <span>ChatPDF</span>
+            </div>
+          </template>
+          <div class="card-content">
+            <p>上传PDF文档，与AI助手进行智能问答，快速获取文档信息</p>
+            <el-button type="primary" class="enter-button">开始使用</el-button>
+          </div>
+        </el-card>
+      </el-col>
+    </el-row>
+
+    <el-row class="welcome-section">
+      <el-col :span="24">
+        <h1>欢迎使用 AI Agent Demo</h1>
+        <p class="subtitle">智能对话，高效协作</p>
+      </el-col>
+    </el-row>
+  </div>
+</template>
+
+<script setup>
+import { ChatDotRound, Document } from '@element-plus/icons-vue'
+</script>
+
+<style scoped>
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.feature-list {
+  margin-top: 40px;
+}
+
+.feature-card {
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.feature-icon {
+  font-size: 24px;
+  color: var(--el-color-primary);
+}
+
+.card-content {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.card-content p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.enter-button {
+  width: 120px;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.welcome-section h1 {
+  font-size: 2.5em;
+  color: var(--el-color-primary);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: #666;
+}
+
+:deep(.el-card__header) {
+  padding: 20px;
+  border-bottom: 1px solid var(--el-border-color-light);
+}
+
+:deep(.el-card__body) {
+  padding: 20px;
+}
+</style> 

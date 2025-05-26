@@ -1,0 +1,24 @@
+@import './base.css';
+
+#app {
+  margin: 0 auto;
+  /* padding: 2rem; */
+  font-weight: normal;
+  max-width: 100vw;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: #1976d2;
+  transition: 0.3s;
+  padding: 3px;
+}
+
+  a:hover {
+  background-color: #e3f0fd;
+}
+
+  body {
+  background: #f4f8fb;
+}
