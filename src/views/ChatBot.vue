@@ -79,10 +79,10 @@
             :rows="3"
             placeholder="请输入消息..."
             resize="none"
-            @keyup.enter.ctrl="sendMessage"
+            @keyup.enter="sendMessage"
           />
           <div class="input-actions">
-            <span class="tip">按 Ctrl + Enter 发送</span>
+            <span class="tip">按 Enter 发送</span>
             <el-button
               type="primary"
               :loading="loading"
@@ -129,28 +129,86 @@ const selectedIdx = ref(0)
 const currentChat = computed(() => history.value[selectedIdx.value])
 
 // 初始时生成一个随机对话 ID，填入到当前对话中
-onMounted(() => {
-  history.value[0].id = generateChatId()
+onMounted(async () => {
+  const token = localStorage.getItem('token')
+  if (!token) {
+    ElMessage.error('请先登录')
+    router.push('/login')
+    return
+  }
+
+  try {
+    // 1. 无论是否有历史对话，始终创建一个新对话
+    const newChatId = uuidv4()
+    const newChat = {
+      id: newChatId,
+      title: '新对话',
+      messages: []
+    }
+
+    // 2. 获取历史对话（仅用于展示在侧边栏）
+    const response = await axios.get(API.GET_CHAT_HISTORY, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+
+    // 3. 合并新对话和历史对话
+    history.value = [newChat, ...(Array.isArray(response.data) 
+      ? response.data.map(chatId => ({
+          id: chatId,
+          title: `历史对话 ${chatId.slice(0, 5)}...`,
+          messages: []
+        }))
+      : [])]
+
+    // 4. 默认选中新创建的对话
+    selectedIdx.value = 0
+
+  } catch (error) {
+    console.error('初始化失败:', error)
+    // 降级处理：仅创建本地新对话
+    history.value = [{
+      id: uuidv4(),
+      title: '新对话',
+      messages: []
+    }]
+    selectedIdx.value = 0
+    ElMessage.warning('系统初始化失败，已创建新对话')
+  }
 })
 
 // 创建新对话
 const createNewChat = () => {
+  const newChatId = uuidv4()
   history.value.unshift({
-    id: generateChatId(),
-    title: '新对话',
+    id: newChatId,
+    title: `新对话 ${newChatId.slice(0, 5)}...`,
     messages: []
   })
   selectedIdx.value = 0
 }
 
-// 生成随机对话 ID
-const generateChatId = () => {
-  return uuidv4()
-}
-
 // 选择历史对话
-const selectHistory = (idx) => {
+const selectHistory = async (idx) => {
   selectedIdx.value = idx
+  const chatId = history.value[idx].id
+  const token = localStorage.getItem('token')
+
+  try {
+    // 获取该对话的历史消息
+    const response = await axios.get(API.GET_CHAT_HISTORY_BY_ID, {
+      params: { chatId },
+      headers: { Authorization: `Bearer ${token}` }
+    })
+
+    // 更新消息列表
+    history.value[idx].messages = response.data.map(msg => ({
+      role: msg.role === 'user' ? 'user' : 'ai', // 根据后端字段调整
+      content: msg.content
+    }))
+  } catch (error) {
+    console.error('加载历史消息失败:', error)
+    ElMessage.error('加载消息失败')
+  }
 }
 
 // 删除历史对话
@@ -162,7 +220,7 @@ const deleteHistory = async (idx) => {
     const chatId = history.value[idx].id
 
     // 调用后端删除接口
-    await axios.delete(API.DELETE_HISTORY, {
+    await axios.delete(API.DELETE_CHAT_HISTORY, {
       params: { chatId },
       headers: { Authorization: `Bearer ${token}` }
     })
@@ -189,10 +247,10 @@ const sendMessage = async () => {
     content: input.value.trim(),
   }
   
-  // 更新对话标题（如果是第一条消息）
-  if (currentChat.value.messages.length === 0) {
-    currentChat.value.title = userMessage.content.slice(0, 20) + '...'
-  }
+  // // 更新对话标题（如果是第一条消息）
+  // if (currentChat.value.messages.length === 0) {
+  //   currentChat.value.title = userMessage.content.slice(0, 20) + '...'
+  // }
   
   currentChat.value.messages.push(userMessage)
   const userInput = input.value
@@ -211,16 +269,17 @@ const sendMessage = async () => {
     const aiMessage = reactive({ role: 'ai', content: '' })
     currentChat.value.messages.push(aiMessage)
 
+    // 使用fetch API处理流式响应
     const response = await fetch(API.CHAT_BOT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`
       },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         message: userInput,
         chatId: currentChat.value.id
-       })
+      })
     })
 
     if (!response.ok) {

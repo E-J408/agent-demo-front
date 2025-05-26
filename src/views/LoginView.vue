@@ -102,7 +102,6 @@ const handleSubmit = async () => {
     ElMessage.success('登录成功')
     router.push('/')
   } catch (error) {
-    alert('登录错误: ' + (error.message || '未知错误'))
     if (error.response) {
       ElMessage.error(error.response.data.message || '用户名或密码错误')
     } else if (error.message) {

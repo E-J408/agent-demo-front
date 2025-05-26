@@ -116,21 +116,20 @@ const handleSubmit = async () => {
     loading.value = true
     
     // 注册
-    await axios.post(API.REGISTER, {
+    const response = await axios.post(API.REGISTER, {
       username: form.username,
       password: form.password
     })
-    
-    // 注册成功后自动登录
-    const loginResponse = await axios.post(API.LOGIN, {
-      username: form.username,
-      password: form.password
-    })
-    console.log(loginResponse.data)
-    auth.login(loginResponse.data, form.username)
-    ElMessage.success('注册成功')
-    router.push('/')
+    if(response.data.code === 200){
+      // 注册成功后跳转到登录页面
+      ElMessage.success('注册成功')
+      router.push('/login')
+    }
+    else{
+      ElMessage.error(response.message || '注册失败，用户名已存在')
+    }
   } catch (error) {
+    alert(error)
     if (error.response) {
       ElMessage.error(error.response.data.message || '注册失败，用户名可能已存在')
     } else {

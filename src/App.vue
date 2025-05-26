@@ -99,7 +99,7 @@ const handleLogout = () => {
     
     <el-footer height="60px">
       <div class="footer-content">
-        <p>© 2025 AI Agent Demo. All rights reserved.</p>
+        <p>© 2025 本项目仅作者EJ个人学习展示使用，不用于商业用途</p>
     </div>
     </el-footer>
   </el-container>
