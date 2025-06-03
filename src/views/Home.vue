@@ -1,6 +1,6 @@
 <template>
   <div class="home-container">
-    <el-row :gutter="20" class="feature-list">
+    <el-row :gutter="30" class="feature-list">
       <el-col :span="12">
         <el-card class="feature-card" @click="$router.push('/chatbot')">
           <template #header>
@@ -30,14 +30,40 @@
           </div>
         </el-card>
       </el-col>
-    </el-row>
+       <!-- 新增智能客服卡片 -->
+       <el-col :span="12">
+        <el-card class="feature-card" @click="$router.push('/customer-service')">
+          <template #header>
+            <div class="card-header">
+              <el-icon class="feature-icon"><Service /></el-icon>
+              <span>智能客服</span>
+            </div>
+          </template>
+          <div class="card-content">
+            <p>与智能客服对话，快速解决您的问题</p>
+            <el-button type="primary" class="enter-button">开始使用</el-button>
+          </div>
+        </el-card>
+      </el-col>
 
-    <el-row class="welcome-section">
-      <el-col :span="24">
-        <h1>欢迎使用 AI Agent Demo</h1>
-        <p class="subtitle">智能对话，高效协作</p>
+      <!-- 新增智能订票卡片 -->
+      <el-col :span="12">
+        <el-card class="feature-card" @click="$router.push('/ticket-agent')">
+          <template #header>
+            <div class="card-header">
+              <el-icon class="feature-icon"><Ticket /></el-icon>
+              <span>智能订票</span>
+            </div>
+          </template>
+          <div class="card-content">
+            <p>预订机票、火车票，享受智能推荐服务</p>
+            <el-button type="primary" class="enter-button">开始使用</el-button>
+          </div>
+        </el-card>
       </el-col>
     </el-row>
+
+    
   </div>
 </template>
 
@@ -54,12 +80,14 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
 
 .feature-list {
   margin-top: 40px;
+  row-gap: 30px;
 }
 
 .feature-card {
   height: 100%;
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
+  
 }
 
 .feature-card:hover {
@@ -95,16 +123,6 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
   width: 120px;
 }
 
-.welcome-section {
-  text-align: center;
-  margin-top: 60px;
-}
-
-.welcome-section h1 {
-  font-size: 2.5em;
-  color: var(--el-color-primary);
-  margin-bottom: 16px;
-}
 
 .subtitle {
   font-size: 1.2em;

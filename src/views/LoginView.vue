@@ -97,7 +97,7 @@ const handleSubmit = async () => {
       username: form.username,
       password: form.password
     })
-    console.log(response)
+    // console.log(response)
     auth.login(response.data.data, form.username)
     ElMessage.success('登录成功')
     router.push('/')

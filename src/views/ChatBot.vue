@@ -153,9 +153,9 @@ onMounted(async () => {
 
     // 3. 合并新对话和历史对话
     history.value = [newChat, ...(Array.isArray(response.data) 
-      ? response.data.map(chatId => ({
-          id: chatId,
-          title: `历史对话 ${chatId.slice(0, 5)}...`,
+      ? response.data.map(item => ({
+          id: item.chatId,
+          title: item.title,
           messages: []
         }))
       : [])]
@@ -181,7 +181,7 @@ const createNewChat = () => {
   const newChatId = uuidv4()
   history.value.unshift({
     id: newChatId,
-    title: `新对话 ${newChatId.slice(0, 5)}...`,
+    title: `新对话`,
     messages: []
   })
   selectedIdx.value = 0
@@ -247,10 +247,10 @@ const sendMessage = async () => {
     content: input.value.trim(),
   }
   
-  // // 更新对话标题（如果是第一条消息）
-  // if (currentChat.value.messages.length === 0) {
-  //   currentChat.value.title = userMessage.content.slice(0, 20) + '...'
-  // }
+  // 更新对话标题（如果是第一条消息）
+  if (currentChat.value.messages.length === 0) {
+    currentChat.value.title = userMessage.content.slice(0, 20)
+  }
   
   currentChat.value.messages.push(userMessage)
   const userInput = input.value
@@ -268,9 +268,12 @@ const sendMessage = async () => {
     // 创建 AI 消息对象
     const aiMessage = reactive({ role: 'ai', content: '' })
     currentChat.value.messages.push(aiMessage)
+    // 区分是否为新建对话
+    const isNewChat = currentChat.value.messages.length === 2;
+    const apiUrl = isNewChat ? API.CHAT_BOT_NEW : API.CHAT_BOT;
 
     // 使用fetch API处理流式响应
-    const response = await fetch(API.CHAT_BOT, {
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -278,7 +281,8 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({
         message: userInput,
-        chatId: currentChat.value.id
+        chatId: currentChat.value.id,
+        title: currentChat.value.title
       })
     })
 
@@ -352,7 +356,7 @@ const formatTime = (date) => {
 
 <style scoped>
 .chatbot-container {
-  height: 70vh;
+  height: 80vh;
   background-color: #fff;
   border-radius: 8px;
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
@@ -361,6 +365,7 @@ const formatTime = (date) => {
 .history-panel {
   border-right: 1px solid var(--el-border-color-light);
   background-color: #ffffff;
+  border-radius: 8px;
 }
 
 .history-header {

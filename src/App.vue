@@ -23,20 +23,20 @@ const authStore = reactive({
   isLoggedIn,
   username,
   login: (token, name) => {
-    console.log('Login called with:', { token, name })
+    // console.log('Login called with:', { token, name })
     localStorage.setItem('token', token)
     localStorage.setItem('username', name)
     isLoggedIn.value = true
     username.value = name
-    console.log('After login:', { isLoggedIn: isLoggedIn.value, username: username.value })
+    // console.log('After login:', { isLoggedIn: isLoggedIn.value, username: username.value })
   },
   logout: () => {
-    console.log('Logout called')
+    // console.log('Logout called')
     localStorage.removeItem('token')
     localStorage.removeItem('username')
     isLoggedIn.value = false
     username.value = '用户'
-    console.log('After logout:', { isLoggedIn: isLoggedIn.value, username: username.value })
+    // console.log('After logout:', { isLoggedIn: isLoggedIn.value, username: username.value })
     router.push('/login')
   }
 })
