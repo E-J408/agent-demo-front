@@ -64,7 +64,7 @@
               </div>
               <div class="message-content">
                 <div class="message-role">{{ msg.role === 'user' ? '我' : 'AI' }}</div>
-                <div class="message-text">
+                <div class="message-text markdown-body">
                   <span v-html="formatMessage(msg.content)"></span>
                 </div>
               </div>
@@ -106,13 +106,15 @@ import {
   ChatDotRound,
   Plus,
   Delete,
-  ArrowLeft,
   User,
   Service
 } from '@element-plus/icons-vue'
 import axios from 'axios'
 import { API } from '../api'
 import { v4 as uuidv4 } from 'uuid'
+import MarkdownIt from 'markdown-it'
+import hljs from 'highlight.js'
+
 
 const router = useRouter()
 const input = ref('')
@@ -127,7 +129,20 @@ const history = ref([
 const selectedIdx = ref(0)
 
 const currentChat = computed(() => history.value[selectedIdx.value])
-
+const md = new MarkdownIt({
+  html: true,
+  linkify: true,
+  typographer: true,
+  breaks: false,
+  highlight: function (str, lang) {
+    if (lang && hljs.getLanguage(lang)) {
+      try {
+        return hljs.highlight(str, { language: lang }).value
+      } catch (__) {}
+    }
+    return ''
+  }
+})
 // 初始时生成一个随机对话 ID，填入到当前对话中
 onMounted(async () => {
   const token = localStorage.getItem('token')
@@ -294,16 +309,17 @@ const sendMessage = async () => {
     // console.log(response)
     const reader = response.body.getReader()
     const decoder = new TextDecoder()
-
+    let accumulatedContent = ''
     while (true) {
       const { done, value } = await reader.read()
       if (done) break
       
-      const text = decoder.decode(value)
+      accumulatedContent += decoder.decode(value)
       // console.log(text)
-      aiMessage.content += text
-      await nextTick()
-      scrollToBottom()
+      await nextTick(() => {
+        aiMessage.content = accumulatedContent
+        scrollToBottom()
+      })
     }
   } catch (error) {
     console.error('Chat error:', error)
@@ -322,7 +338,7 @@ const sendMessage = async () => {
 // 格式化消息内容（支持换行）
 const formatMessage = (content) => {
   if (!content) return ''
-  return content.replace(/\n/g, '<br>')
+  return md.render(content)
 }
 
 // 滚动到底部
@@ -357,6 +373,7 @@ const formatTime = (date) => {
 </script>
 
 <style scoped>
+
 .chatbot-container {
   height: 80vh;
   background-color: #fff;
@@ -494,6 +511,7 @@ const formatTime = (date) => {
   color: var(--el-text-color-primary);
   word-break: break-word;
 }
+
 
 .message-item.user .message-text {
   background-color: var(--el-color-primary);
