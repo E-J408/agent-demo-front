@@ -10,8 +10,9 @@
           </el-button>
         </div>
         
-        <el-scrollbar height="500px">
+        
           <div class="history-list">
+            <el-scrollbar height = "70vh" always>
             <div
               v-for="(item, idx) in history"
               :key="idx"
@@ -32,8 +33,9 @@
                 <el-icon><Delete /></el-icon>
               </el-button>
             </div>
+            </el-scrollbar>
           </div>
-        </el-scrollbar>
+        
       </el-aside>
 
       <!-- 聊天主区域 -->
@@ -338,6 +340,7 @@ const sendMessage = async () => {
 // 格式化消息内容（支持换行）
 const formatMessage = (content) => {
   if (!content) return ''
+   
   return md.render(content)
 }
 
