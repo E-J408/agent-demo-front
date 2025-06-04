@@ -1,5 +1,18 @@
+// 根据环境变量获取当前环境
+const env = process.env.NODE_ENV || 'development';
+
+// 所有环境配置
+const environments = {
+  development: {
+    apiUrl: 'http://localhost:8899',
+  },
+  production: {
+    apiUrl: '/api',
+  },
+};
+const config = environments[env];
 // 后端API配置
-export const BASE_URL = 'http://localhost:8899'
+export const BASE_URL = config.apiUrl
 
 export const API = {
   LOGIN: BASE_URL + '/auth/login',

@@ -13,7 +13,7 @@
                     </el-icon>
                 </el-header>
                 <el-main class="main-content">
-                    Main
+                    Main1
                 </el-main>
                 <el-footer class="main-footer">
                     Footer

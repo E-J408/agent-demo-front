@@ -230,6 +230,8 @@ const deleteHistory = async (idx) => {
     if (selectedIdx.value >= history.value.length) {
       selectedIdx.value = Math.max(0, history.value.length - 1)
     }
+    // 删除后重新加载历史对话
+    selectHistory(selectedIdx.value)
   } catch (error) {
     if (error !== 'cancel') {
       console.error('删除失败:', error)
