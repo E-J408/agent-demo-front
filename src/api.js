@@ -23,4 +23,10 @@ export const API = {
   DELETE_CHAT_HISTORY: BASE_URL + '/ai/chat/history',
   GET_CHAT_HISTORY_BY_ID: BASE_URL + '/ai/chat/history',
   // 其他接口可继续添加
+
+  GET_PDF_HISTORY: BASE_URL + '/ai/pdf/searchAll',
+  DELETE_PDF_HISTORY: BASE_URL + '/ai/pdf/delete',
+  GET_PDF: BASE_URL + '/ai/pdf/get',
+  SAVE_PDF: BASE_URL + '/ai/pdf/save',
+  CHAT_PDF: BASE_URL + '/ai/pdf/chat',
 } 
