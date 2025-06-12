@@ -87,12 +87,13 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
   height: 100%;
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
-  
+  background-color: #222222;
+  border: 1px solid #333333;
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .card-header {
@@ -101,11 +102,12 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
   gap: 10px;
   font-size: 1.2em;
   font-weight: bold;
+  color: #ffffff;
 }
 
 .feature-icon {
   font-size: 24px;
-  color: var(--el-color-primary);
+  color: #1976d2;
 }
 
 .card-content {
@@ -114,7 +116,7 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
 }
 
 .card-content p {
-  color: #666;
+  color: #cccccc;
   margin-bottom: 20px;
   line-height: 1.6;
 }
@@ -123,18 +125,19 @@ import { ChatDotRound, Document } from '@element-plus/icons-vue'
   width: 120px;
 }
 
-
 .subtitle {
   font-size: 1.2em;
-  color: #666;
+  color: #cccccc;
 }
 
 :deep(.el-card__header) {
   padding: 20px;
-  border-bottom: 1px solid var(--el-border-color-light);
+  border-bottom: 1px solid #333333;
+  background-color: #222222;
 }
 
 :deep(.el-card__body) {
   padding: 20px;
+  background-color: #222222;
 }
 </style> 

@@ -8,6 +8,7 @@ const route = useRoute()
 const isLoggedIn = ref(false)
 const username = ref('用户')
 const activeIndex = ref(route.path)
+const isDark = ref(true)
 
 // 监听路由变化
 watch(
@@ -48,6 +49,9 @@ onMounted(() => {
   // 初始化登录状态
   isLoggedIn.value = !!localStorage.getItem('token')
   username.value = localStorage.getItem('username') || '用户'
+  
+  // 设置暗黑模式
+  document.documentElement.classList.add('dark')
 })
 
 const handleLogout = () => {
@@ -56,17 +60,19 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <el-container class="layout-container">
+  <el-container class="layout-container" :class="{ 'dark': isDark }">
     <el-header height="60px">
       <div class="header-content">
         <div class="logo">
-          <img src="./assets/logo.jpg" alt="Logo" height="40">
-          <span>AI Agent Demo</span>
+          <img src="./assets/logo.jpg" alt="Logo" height="40" style="">
+          <span style="font-size: 20px; font-weight: bold; padding-right: 20px;">AI助手demo</span>
         </div>
         <el-menu
           mode="horizontal"
           :router="true"
           :default-active="activeIndex"
+          :background-color="isDark ? '#222222' : '#ffffff'"
+          :text-color="isDark ? '#cccccc' : '#333333'"
           class="main-menu"
         >
           <el-menu-item index="/">首页</el-menu-item>
@@ -87,8 +93,8 @@ const handleLogout = () => {
           </el-dropdown>
         </div>
         <div class="auth-buttons" v-else>
-          <el-button type="primary" @click="$router.push('/login')">登录</el-button>
-          <el-button @click="$router.push('/register')">注册</el-button>
+          <el-button color="#626aef" :dark="isDark" @click="$router.push('/login')" plain>登录</el-button>
+          <el-button color="#626aef" :dark="isDark" @click="$router.push('/register')" plain>注册</el-button>
         </div>
       </div>
     </el-header>
@@ -99,14 +105,30 @@ const handleLogout = () => {
     
     <el-footer height="60px">
       <div class="footer-content">
-        <p><a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2025101713号</a>© 2025 本项目仅作者EJ个人学习展示使用，不用于商业用途</p>
+        <p style="color: var(--el-text-color-regular);"><a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2025101713号</a>© 2025 本项目仅作者EJ个人学习展示使用，不用于商业用途</p>
         
     </div>
     </el-footer>
   </el-container>
 </template>
 
-<style scoped>
+<style>
+:root {
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-text-color-primary: #303133;
+  --el-text-color-regular: #606266;
+  --el-border-color: #dcdfe6;
+}
+
+.dark {
+  --el-bg-color: #181818;
+  --el-bg-color-overlay: #222222;
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #cccccc;
+  --el-border-color: #333333;
+}
+
 .layout-container {
   min-height: 100vh;
 }
@@ -131,6 +153,7 @@ const handleLogout = () => {
   flex: 1;
   margin: 0 10px;
   border-bottom: none;
+  
 }
 
 .user-info {
@@ -145,29 +168,80 @@ const handleLogout = () => {
 }
 
 .auth-buttons {
-    display: flex;
+  display: flex;
   gap: 10px;
 }
 
 .footer-content {
   text-align: center;
-  color: #666;
+  color: var(--el-text-color-regular);
   padding: 10px 0;
-  }
+}
 
 :deep(.el-header) {
-  background-color: #fff;
-  border-bottom: 1px solid #dcdfe6;
+  background-color: var(--el-bg-color-overlay);
+  border-bottom: 1px solid var(--el-border-color);
   padding: 0;
-  }
+  color: var(--el-text-color-primary);
+}
 
 :deep(.el-main) {
-  background-color: #f5f7fa;
+  background-color: var(--el-bg-color);
   padding: 20px;
+  color: var(--el-text-color-primary);
 }
 
 :deep(.el-footer) {
-  background-color: #fff;
-  border-top: 1px solid #dcdfe6;
+  background-color: var(--el-bg-color-overlay);
+  border-top: 1px solid var(--el-border-color);
+  color: var(--el-text-color-primary);
+}
+
+:deep(.el-menu) {
+  background-color: var(--el-bg-color-overlay);
+  border-right: none;
+}
+
+:deep(.el-menu-item) {
+  color: var(--el-text-color-primary);
+}
+
+:deep(.el-menu-item.is-active) {
+  color: #1976d2;
+}
+
+:deep(.el-menu-item:hover) {
+  background-color: var(--el-bg-color);
+}
+
+:deep(.el-dropdown-menu) {
+  background-color: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color);
+}
+
+:deep(.el-dropdown-menu__item) {
+  color: var(--el-text-color-primary);
+}
+
+:deep(.el-dropdown-menu__item:hover) {
+  background-color: var(--el-bg-color);
+}
+
+:deep(.el-button) {
+  --el-button-bg-color: var(--el-bg-color-overlay);
+  --el-button-border-color: var(--el-border-color);
+  --el-button-hover-bg-color: var(--el-bg-color);
+  --el-button-hover-border-color: var(--el-border-color);
+  --el-button-active-bg-color: var(--el-bg-color);
+  --el-button-active-border-color: var(--el-border-color);
+}
+
+:deep(.el-button--primary) {
+  --el-button-bg-color: #1976d2;
+  --el-button-border-color: #1976d2;
+  --el-button-hover-bg-color: #1565c0;
+  --el-button-hover-border-color: #1565c0;
+  --el-button-active-bg-color: #1565c0;
+  --el-button-active-border-color: #1565c0;
 }
 </style>

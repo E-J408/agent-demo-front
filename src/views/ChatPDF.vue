@@ -4,10 +4,8 @@
       <!-- 左侧边栏 -->
       <div class="sidebar">
         <div class="sidebar-header">
-          <a href="#" class="logo-link" @click="handleLogoClick">
-            <Document class="logo" />
+            <Document class="logo" color="#9333ea"/>
             <h1 class="title">ChatPDF</h1>
-          </a>
         </div>
 
         <div class="history-list">
@@ -515,18 +513,6 @@ watch(() => chatHistory.value.length, () => {
       gap: 0.75rem;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 
-      .logo-link {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        text-decoration: none;
-        color: inherit;
-        transition: opacity 0.2s;
-        
-        &:hover {
-          opacity: 0.8;
-        }
-      }
 
       .logo {
         width: 2rem;
@@ -852,7 +838,8 @@ watch(() => chatHistory.value.length, () => {
 
       .upload-text {
         font-size: 1.25rem;
-        color: #666;
+        color: #ffffff;
+        font-weight: bold;
       }
 
       .file-input {

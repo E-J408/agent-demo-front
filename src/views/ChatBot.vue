@@ -1,6 +1,6 @@
 <template>
   <div class="chatbot-container">
-    <el-container>
+    <el-container >
       <!-- 历史记录侧边栏 -->
       <el-aside width="280px" class="history-panel" >
         <div class="history-header">
@@ -12,7 +12,7 @@
         
         
           <div class="history-list">
-            <el-scrollbar height = "70vh" always>
+            <el-scrollbar height = "70vh" >
             <div
               v-for="(item, idx) in history"
               :key="idx"
@@ -379,14 +379,14 @@ const formatTime = (date) => {
 
 .chatbot-container {
   height: 80vh;
-  background-color: #fff;
+  background-color: #181818;
   border-radius: 8px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.3);
 }
 
 .history-panel {
-  border-right: 1px solid var(--el-border-color-light);
-  background-color: #ffffff;
+  border-right: 1px solid #333333;
+  background-color: #222222;
   border-radius: 8px;
 }
 
@@ -395,12 +395,12 @@ const formatTime = (date) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--el-border-color-light);
+  border-bottom: 1px solid #333333;
 }
 
 .history-header h3 {
   margin: 0;
-  color: var(--el-text-color-primary);
+  color: #ffffff;
 }
 
 .history-list {
@@ -417,15 +417,16 @@ const formatTime = (date) => {
   cursor: pointer;
   transition: background-color 0.3s;
   position: relative;
-  background-color: #15577a;
+  background-color: #333333;
+  color: #ffffff;
 }
 
 .history-item:hover {
-  background-color: var(--el-color-primary-light-7);
+  background-color: #444444;
 }
 
 .history-item.active {
-  background-color: var(--el-color-primary);
+  background-color: #1976d2;
 }
 
 .history-title {
@@ -433,6 +434,7 @@ const formatTime = (date) => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #ffffff;
 }
 
 .delete-btn {
@@ -448,25 +450,28 @@ const formatTime = (date) => {
   display: flex;
   flex-direction: column;
   padding: 0;
+  background-color: #222222;
 }
 
 .chat-header {
   padding: 20px;
-  border-bottom: 1px solid var(--el-border-color-light);
+  border-bottom: 1px solid #333333;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #222222;
 }
 
 .current-title {
   font-size: 1.1em;
   font-weight: 500;
-  color: var(--el-text-color-primary);
+  color: #ffffff;
 }
 
 .chat-window {
   flex: 1;
   padding: 20px;
+  background-color: #222222;
 }
 
 .message-list {
@@ -503,32 +508,32 @@ const formatTime = (date) => {
 
 .message-role {
   font-size: 0.9em;
-  color: var(--el-text-color-secondary);
+  color: #999999;
 }
 
 .message-text {
   padding: 12px 16px;
   border-radius: 8px;
-  background-color: var(--el-color-primary-light-9);
+  background-color: #333333;
   line-height: 1.6;
-  color: var(--el-text-color-primary);
+  color: #ffffff;
   word-break: break-word;
 }
 
-
 .message-item.user .message-text {
-  background-color: var(--el-color-primary);
+  background-color: #1976d2;
   color: white;
 }
 
 .message-item.ai .message-text {
-  background-color: var(--el-color-primary);
+  background-color: #333333;
   color: white;
 }
 
 .chat-input {
   padding: 20px;
-  border-top: 1px solid var(--el-border-color-light);
+  border-top: 1px solid #333333;
+  background-color: #222222;
 }
 
 .input-actions {
@@ -539,15 +544,53 @@ const formatTime = (date) => {
 }
 
 .tip {
-  color: var(--el-text-color-secondary);
+  color: #999999;
   font-size: 0.9em;
 }
 
 :deep(.el-avatar.user) {
-  background-color: var(--el-color-primary);
+  background-color: #1976d2;
 }
 
 :deep(.el-avatar.ai) {
-  background-color: var(--el-color-info);
+  background-color: #666666;
+}
+
+:deep(.el-input__wrapper) {
+  background-color: #333333;
+  box-shadow: 0 0 0 1px #444444;
+}
+
+:deep(.el-input__inner) {
+  color: #ffffff;
+}
+
+:deep(.el-textarea__inner) {
+  background-color: #333333;
+  border-color: #444444;
+  color: #ffffff;
+}
+
+:deep(.el-textarea__inner:focus) {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 1px #1976d2;
+}
+
+:deep(.el-button--primary) {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+:deep(.el-button--primary:hover) {
+  background-color: #1565c0;
+  border-color: #1565c0;
+}
+
+:deep(.el-scrollbar__wrap) {
+  background-color: #222222;
+}
+
+:deep(.el-scrollbar__bar) {
+  background-color: #444444;
 }
 </style> 

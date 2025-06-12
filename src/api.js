@@ -17,7 +17,7 @@ export const BASE_URL = config.apiUrl
 export const API = {
   LOGIN: BASE_URL + '/auth/login',
   REGISTER: BASE_URL + '/auth/register',
-  CHAT_BOT: BASE_URL + '/ai/chat', 
+  CHAT_BOT: BASE_URL + '/ai/chat/mem', 
   CHAT_BOT_NEW: BASE_URL + '/ai/chat/new',
   GET_CHAT_HISTORY: BASE_URL + '/ai/chat/allHistory',
   DELETE_CHAT_HISTORY: BASE_URL + '/ai/chat/history',

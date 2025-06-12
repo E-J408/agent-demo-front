@@ -1,5 +1,6 @@
 @import './base.css';
 
+
 #app {
   margin: 0 auto;
   /* padding: 2rem; */
@@ -16,9 +17,9 @@ a,
 }
 
   a:hover {
-  background-color: #e3f0fd;
+  background-color: rgba(25, 118, 210, 0.1);
 }
 
   body {
-  background: #f4f8fb;
+  background: #181818;
 }

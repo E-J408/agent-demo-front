@@ -147,12 +147,14 @@ const handleSubmit = async () => {
   justify-content: center;
   align-items: center;
   min-height: calc(100vh - 120px);
-  background-color: #f5f7fa;
+  background-color: #181818;
 }
 
 .register-card {
   width: 100%;
   max-width: 400px;
+  background-color: #222222;
+  border: 1px solid #333333;
 }
 
 .card-header {
@@ -161,7 +163,7 @@ const handleSubmit = async () => {
 
 .card-header h2 {
   margin: 0;
-  color: #303133;
+  color: #ffffff;
 }
 
 .submit-button {
@@ -171,6 +173,32 @@ const handleSubmit = async () => {
 .form-footer {
   text-align: center;
   margin-top: 20px;
-  color: #606266;
+  color: #cccccc;
+}
+
+:deep(.el-input__wrapper) {
+  background-color: #333333;
+  box-shadow: 0 0 0 1px #444444;
+}
+
+:deep(.el-input__inner) {
+  color: #ffffff;
+}
+
+:deep(.el-input__prefix) {
+  color: #666666;
+}
+
+:deep(.el-form-item__label) {
+  color: #cccccc;
+}
+
+:deep(.el-card__header) {
+  border-bottom: 1px solid #333333;
+  background-color: #222222;
+}
+
+:deep(.el-card__body) {
+  background-color: #222222;
 }
 </style> 
