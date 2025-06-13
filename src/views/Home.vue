@@ -41,7 +41,7 @@
           </template>
           <div class="card-content">
             <p>与智能客服对话，快速解决您的问题</p>
-            <el-button type="primary" class="enter-button">开始使用</el-button>
+            <el-button type="primary" class="enter-button" disabled>开始使用</el-button>
           </div>
         </el-card>
       </el-col>
@@ -57,7 +57,7 @@
           </template>
           <div class="card-content">
             <p>预订机票、火车票，享受智能推荐服务</p>
-            <el-button type="primary" class="enter-button">开始使用</el-button>
+            <el-button type="primary" class="enter-button" disabled>开始使用</el-button>
           </div>
         </el-card>
       </el-col>

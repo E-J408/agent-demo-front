@@ -25,6 +25,7 @@ export const API = {
   // 其他接口可继续添加
 
   GET_PDF_HISTORY: BASE_URL + '/ai/pdf/searchAll',
+  GET_PDF_HISTORY_BY_ID: BASE_URL + '/ai/pdf/history',
   DELETE_PDF_HISTORY: BASE_URL + '/ai/pdf/delete',
   GET_PDF: BASE_URL + '/ai/pdf/get',
   SAVE_PDF: BASE_URL + '/ai/pdf/save',

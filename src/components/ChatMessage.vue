@@ -566,10 +566,10 @@ const formatTime = (timestamp) => {
     .avatar .icon {
       &.assistant {
         color: #fff;
-        background: #444;
+        background: #444444;
 
         &:hover {
-          background: #555;
+          background: #555555;
         }
       }
     }
@@ -609,6 +609,9 @@ const formatTime = (timestamp) => {
       }
 
       .text {
+        background: #2d3748; // 添加暗色模式下的AI回复框背景色
+        color: #fff;
+
         :deep(.think-block) {
           background-color: rgba(255, 255, 255, 0.03);
           border-left-color: #666;
@@ -725,7 +728,7 @@ const formatTime = (timestamp) => {
 
 .markdown-content {
   :deep(p) {
-    margin: 0.5rem 0;
+    margin: 0.01rem 0;
 
     &:first-child {
       margin-top: 0;
@@ -736,16 +739,16 @@ const formatTime = (timestamp) => {
     }
   }
 
-  :deep(ul),
+  :deep(ul) {
+    margin: 0 0;
+  }
   :deep(ol) {
-    margin: 0.5rem 0;
-
-    padding-left: 1.5rem;
+    margin: 0.1rem 0;
+    padding-left: 1.25rem;
   }
 
   :deep(li) {
-    margin: 0.25rem 0;
-
+    // margin: 0.05rem 0;
   }
 
   :deep(code) {
@@ -779,8 +782,8 @@ const formatTime = (timestamp) => {
   }
 
   :deep(blockquote) {
-    margin: 0.5rem 0;
-    padding-left: 1rem;
+    margin: 0.25rem 0;
+    padding-left: 0.75rem;
     border-left: 4px solid #ddd;
     color: #666;
   }
@@ -823,8 +826,8 @@ const formatTime = (timestamp) => {
     }
     
     pre {
-      margin: 0;
-      padding: 1rem;
+      margin: 0.25rem 0;
+      padding: 0.75rem;
       background: #1e1e1e;
       overflow-x: auto;
       

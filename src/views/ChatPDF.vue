@@ -235,19 +235,36 @@ const selectPdf = async (pdf) => {
   
   try {
     const token = localStorage.getItem('token')
-    const response = await fetch(API.GET_PDF + `?chatId=${pdf.chatId}&filename=${pdf.filename}`, {
+    
+    // 获取PDF文件
+    const pdfResponse = await fetch(API.GET_PDF + `?chatId=${pdf.chatId}&filename=${pdf.filename}`, {
       headers: {
         'Authorization': `Bearer ${token}`
       }
     })
     
-    if (!response.ok) throw new Error('获取PDF失败')
+    if (!pdfResponse.ok) throw new Error('获取PDF失败')
     
-    const blob = await response.blob()
+    const blob = await pdfResponse.blob()
     pdfFile.value = new File([blob], pdf.filename, { type: 'application/pdf' })
+
+    // 获取聊天历史
+    const historyResponse = await fetch(API.GET_PDF_HISTORY_BY_ID + `?chatId=${pdf.chatId}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    })
+
+    if (!historyResponse.ok) throw new Error('获取聊天历史失败')
+
+    const historyData = await historyResponse.json()
+    if (historyData.code === 200 && historyData.data) {
+      // 直接使用后端返回的数据结构,确保与chatHistory保持一致
+      chatHistory.value = historyData.data
+    }
   } catch (error) {
-    console.error('加载PDF失败:', error)
-    ElMessage.error('加载PDF失败')
+    console.error('加载失败:', error)
+    ElMessage.error('加载失败')
   }
 }
 
